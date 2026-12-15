@@ -7,25 +7,6 @@
 
   const PALETTES = [
     {
-      id: "bordeaux",
-      nome: "Bordeaux Classico",
-      vars: {
-        "--cream": "#fcf6ef",
-        "--flour": "#f3e4dc",
-        "--line": "#e6cfc5",
-        "--bordeaux": "#5e1725",
-        "--wine": "#a8404f",
-        "--mauve": "#9c6670",
-        "--text-2": "#7d3b48",
-        "--ink": "#2b0b12",
-        "--ink-soft": "#3a0f18",
-        "--blush": "#f0c9c4",
-        "--blush-2": "#f3dcd5",
-        "--cream-light": "#fffaf5",
-        "--cream-deep": "#f7ece5",
-      },
-    },
-    {
       id: "salvia",
       nome: "Verde Salvia",
       vars: {
@@ -125,7 +106,7 @@
   ];
 
   const STORAGE_KEY = "sito-demo-tema";
-  let state = { palette: "bordeaux", font: "editoriale" };
+  let state = { palette: "salvia", font: "editoriale" };
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (saved && PALETTES.some((p) => p.id === saved.palette)) state.palette = saved.palette;
@@ -219,7 +200,7 @@
     });
 
     panel.querySelector(".demo-tema__reset").addEventListener("click", () => {
-      state = { palette: "bordeaux", font: "editoriale" };
+      state = { palette: "salvia", font: "editoriale" };
       applyTheme();
       syncPressed();
     });

@@ -17,7 +17,7 @@ Chiedi all'utente in modo ordinato e conciso:
 3. **Orari di apertura:** Giorni e fasce orarie (es. Lun–Ven 09:00–13:00 / 15:30–19:30, Sab 09:00–13:00, Dom chiuso) ed eventuali chiusure/ferie.
 4. **Categorie prodotti/servizi:** Da 3 a 8 categorie da mostrare nel carosello principale (nome + breve descrizione di 1 frase ciascuna).
 5. **Sezione "Eventi / Su misura":** Vuole mantenerla, adattarla (es. "Servizi per aziende", "Catering", "Consulenze") o rimuoverla?
-6. **Stile e colori:** Vuole mantenere la palette editoriale attuale (crema/bordeaux) oppure preferisce altri colori (es. verde salvia, blu notte, terracotta, antracite)?
+6. **Stile e colori:** Vuole mantenere la palette editoriale attuale (verde salvia/crema) oppure preferisce altri colori (es. blu notte, terracotta, antracite)?
 7. **Logo e foto:** Ha già un logo e delle foto pronte da inserire nelle cartelle `img/` e `foto/<categoria>/`?
 
 ### Fase 2 — File da aggiornare

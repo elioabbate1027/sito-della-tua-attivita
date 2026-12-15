@@ -8,19 +8,19 @@
 body{margin:0}
 :root {
   color-scheme: light;
-  --cream: #fcf6ef;
-  --flour: #f3e4dc;
-  --line: #e6cfc5;
-  --bordeaux: #5e1725;
-  --wine: #a8404f;
-  --mauve: #9c6670;
-  --text-2: #7d3b48;
-  --ink: #2b0b12;
-  --ink-soft: #3a0f18;
-  --blush: #f0c9c4;
-  --blush-2: #f3dcd5;
-  --cream-light: #fffaf5;
-  --cream-deep: #f7ece5;
+  --cream: #f5f7f4;
+  --flour: #e6ece4;
+  --line: #cfdbcc;
+  --bordeaux: #1f4d3a;
+  --wine: #356e56;
+  --mauve: #5c7a6c;
+  --text-2: #355c4a;
+  --ink: #10241b;
+  --ink-soft: #173628;
+  --blush: #c8dfd3;
+  --blush-2: #dcebe3;
+  --cream-light: #fafcfa;
+  --cream-deep: #ebf1ea;
   --glass: rgba(255, 255, 255, .6);
   --open: #2f6b45;
   --open-light: #9fd8ae;
