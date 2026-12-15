@@ -575,7 +575,7 @@ class OpeningSchedule {
     this.week = week;
     this.formatter = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     this.dateFormatter = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
-    this.closures = (typeof CHIUSURE !== 'undefined' ? CHIUSURE : []).map((c) => ({ from: c.da, to: c.a || c.da, reason: c.motivo || '' }));
+    this.closures = (typeof CHIUSURE !== 'undefined' ? CHIUSURE : []).map((c) => typeof c === 'string' ? ({ from: c, to: c, reason: '' }) : ({ from: c.da || c.dal, to: c.a || c.al || c.da || c.dal, reason: c.motivo || '' })).filter((c) => c.from);
   }
 
   /** Giorno (0 = domenica), minuti e data (AAAA-MM-GG) correnti nel fuso del negozio. */
@@ -1227,7 +1227,7 @@ class SiteHeader {
   start() {
     this.toggle.addEventListener('click', () => this.#setMenu(this.toggle.getAttribute('aria-expanded') !== 'true'));
     this.menu.addEventListener('click', (event) => { if (event.target.closest('a')) this.#setMenu(false); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') this.#setMenu(false); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !this.menu.hidden) { this.#setMenu(false); this.toggle.focus(); } });
   }
 
   #setMenu(open) {

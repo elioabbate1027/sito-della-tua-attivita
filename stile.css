@@ -646,8 +646,8 @@ html{overflow-x:clip}.carousel{overflow-x:clip}
 html.is-locked .a11y-widget{display:none}
 
 /* Classi attivate dal pannello accessibilità */
-html.a11y-font-lg main,html.a11y-font-lg footer{zoom:1.12}
-html.a11y-font-xl main,html.a11y-font-xl footer{zoom:1.22}
+html.a11y-font-lg main,html.a11y-font-lg footer,html.a11y-font-lg .catview{zoom:1.12}
+html.a11y-font-xl main,html.a11y-font-xl footer,html.a11y-font-xl .catview{zoom:1.22}
 html.a11y-contrast{
   --cream:#ffffff !important;--flour:#eeeeee !important;--line:#000000 !important;
   --bordeaux:#000000 !important;--wine:#000000 !important;--mauve:#111111 !important;
