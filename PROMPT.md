@@ -24,6 +24,7 @@ Chiedi all'utente in modo ordinato e conciso:
 
 Applica le modifiche in questo ordine:
 1. **`dati.js`**:
+   - Imposta `demoTema: false` in `ATTIVITA` così il selettore "Tema demo" non appare sul sito finale.
    - Aggiorna `ATTIVITA` (nome, sottotitolo, `titoloPagina`, indirizzo, telefono, WhatsApp, email, Maps, social).
    - Aggiorna `CATEGORIE` (slug e titolo visibile) e `DESCR_CATEGORIE`.
 2. **`foto.js`**:

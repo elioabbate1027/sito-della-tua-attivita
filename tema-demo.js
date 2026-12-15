@@ -1,0 +1,245 @@
+/* ==========================================================================
+   SELETTORE TEMA DEMO (attivo solo quando ATTIVITA.demoTema === true)
+   Permette di provare dal vivo palette colori e stili tipografici.
+   ========================================================================== */
+(function () {
+  if (typeof ATTIVITA === "undefined" || !ATTIVITA.demoTema) return;
+
+  const PALETTES = [
+    {
+      id: "bordeaux",
+      nome: "Bordeaux Classico",
+      vars: {
+        "--cream": "#fcf6ef",
+        "--flour": "#f3e4dc",
+        "--line": "#e6cfc5",
+        "--bordeaux": "#5e1725",
+        "--wine": "#a8404f",
+        "--mauve": "#9c6670",
+        "--text-2": "#7d3b48",
+        "--ink": "#2b0b12",
+        "--ink-soft": "#3a0f18",
+        "--blush": "#f0c9c4",
+        "--blush-2": "#f3dcd5",
+        "--cream-light": "#fffaf5",
+        "--cream-deep": "#f7ece5",
+      },
+    },
+    {
+      id: "salvia",
+      nome: "Verde Salvia",
+      vars: {
+        "--cream": "#f5f7f4",
+        "--flour": "#e6ece4",
+        "--line": "#cfdbcc",
+        "--bordeaux": "#1f4d3a",
+        "--wine": "#356e56",
+        "--mauve": "#5c7a6c",
+        "--text-2": "#355c4a",
+        "--ink": "#10241b",
+        "--ink-soft": "#173628",
+        "--blush": "#c8dfd3",
+        "--blush-2": "#dcebe3",
+        "--cream-light": "#fafcfa",
+        "--cream-deep": "#ebf1ea",
+      },
+    },
+    {
+      id: "blu-notte",
+      nome: "Blu Notte",
+      vars: {
+        "--cream": "#f4f6fa",
+        "--flour": "#e4e9f2",
+        "--line": "#cbd5e6",
+        "--bordeaux": "#183059",
+        "--wine": "#2e5288",
+        "--mauve": "#5b6f8f",
+        "--text-2": "#354c73",
+        "--ink": "#0c182d",
+        "--ink-soft": "#122342",
+        "--blush": "#c7d6ed",
+        "--blush-2": "#dbe5f5",
+        "--cream-light": "#fafbfe",
+        "--cream-deep": "#eaeff7",
+      },
+    },
+    {
+      id: "terracotta",
+      nome: "Terracotta",
+      vars: {
+        "--cream": "#fbf5f2",
+        "--flour": "#f2e4dc",
+        "--line": "#e5ccc0",
+        "--bordeaux": "#7a2e1d",
+        "--wine": "#ad4b34",
+        "--mauve": "#8f6258",
+        "--text-2": "#6e392c",
+        "--ink": "#2e110a",
+        "--ink-soft": "#45190f",
+        "--blush": "#efc9be",
+        "--blush-2": "#f5dcd4",
+        "--cream-light": "#fffaf7",
+        "--cream-deep": "#f6ebe5",
+      },
+    },
+    {
+      id: "antracite",
+      nome: "Antracite Minimal",
+      vars: {
+        "--cream": "#f6f7f8",
+        "--flour": "#eaedf0",
+        "--line": "#d3d8de",
+        "--bordeaux": "#1f2328",
+        "--wine": "#4b5563",
+        "--mauve": "#6b7280",
+        "--text-2": "#424a54",
+        "--ink": "#111315",
+        "--ink-soft": "#1b1f24",
+        "--blush": "#d5dce4",
+        "--blush-2": "#e5eaf0",
+        "--cream-light": "#ffffff",
+        "--cream-deep": "#eef1f4",
+      },
+    },
+  ];
+
+  const FONTS = [
+    {
+      id: "editoriale",
+      nome: "Editoriale (Serif + Sans)",
+      display: '"Cormorant Garamond", Georgia, serif',
+      body: '"Jost", "Avenir Next", "Helvetica Neue", Arial, sans-serif',
+    },
+    {
+      id: "moderno",
+      nome: "Moderno (Geometrico)",
+      display: '"Jost", "Avenir Next", "Helvetica Neue", Arial, sans-serif',
+      body: '"Jost", "Avenir Next", "Helvetica Neue", Arial, sans-serif',
+    },
+    {
+      id: "classico",
+      nome: "Classico (Sistema)",
+      display: 'Georgia, "Times New Roman", serif',
+      body: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+    },
+  ];
+
+  const STORAGE_KEY = "sito-demo-tema";
+  let state = { palette: "bordeaux", font: "editoriale" };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && PALETTES.some((p) => p.id === saved.palette)) state.palette = saved.palette;
+    if (saved && FONTS.some((f) => f.id === saved.font)) state.font = saved.font;
+  } catch (_) {}
+
+  function applyTheme() {
+    const pal = PALETTES.find((p) => p.id === state.palette) || PALETTES[0];
+    const fnt = FONTS.find((f) => f.id === state.font) || FONTS[0];
+    const root = document.documentElement;
+    Object.entries(pal.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+    root.style.setProperty("--f-display", fnt.display);
+    root.style.setProperty("--f-body", fnt.body);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", pal.vars["--bordeaux"]);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function buildCssSnippet() {
+    const pal = PALETTES.find((p) => p.id === state.palette) || PALETTES[0];
+    const fnt = FONTS.find((f) => f.id === state.font) || FONTS[0];
+    const lines = Object.entries(pal.vars).map(([k, v]) => `  ${k}: ${v};`);
+    lines.push(`  --f-display: ${fnt.display};`);
+    lines.push(`  --f-body: ${fnt.body};`);
+    return `:root {\n${lines.join("\n")}\n}`;
+  }
+
+  applyTheme();
+
+  function mountUI() {
+    const wrap = document.createElement("div");
+    wrap.className = "demo-tema";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "demo-tema__toggle";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "demo-tema-panel");
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>' +
+      "<span>Tema demo</span>";
+
+    const panel = document.createElement("div");
+    panel.id = "demo-tema-panel";
+    panel.className = "demo-tema__panel";
+    panel.hidden = true;
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "Personalizza tema demo");
+
+    const palButtons = PALETTES.map(
+      (p) =>
+        `<button type="button" class="demo-tema__swatch" data-pal="${p.id}" aria-pressed="${state.palette === p.id}" title="${p.nome}">` +
+        `<span class="demo-tema__dot" style="background:${p.vars["--bordeaux"]};box-shadow:inset 0 0 0 3px ${p.vars["--cream"]}"></span>` +
+        `<span>${p.nome}</span></button>`
+    ).join("");
+
+    const fontButtons = FONTS.map(
+      (f) =>
+        `<button type="button" class="demo-tema__font" data-font="${f.id}" aria-pressed="${state.font === f.id}">${f.nome}</button>`
+    ).join("");
+
+    panel.innerHTML =
+      `<div class="demo-tema__head"><strong>Personalizza demo</strong><button type="button" class="demo-tema__close" aria-label="Chiudi pannello tema">&times;</button></div>` +
+      `<p class="demo-tema__label">Palette colori (WCAG AA)</p><div class="demo-tema__grid">${palButtons}</div>` +
+      `<p class="demo-tema__label">Stile tipografico</p><div class="demo-tema__fonts">${fontButtons}</div>` +
+      `<div class="demo-tema__foot"><button type="button" class="demo-tema__copy">Copia CSS :root</button><button type="button" class="demo-tema__reset">Ripristina</button></div>`;
+
+    wrap.appendChild(panel);
+    wrap.appendChild(btn);
+    document.body.appendChild(wrap);
+
+    function syncPressed() {
+      panel.querySelectorAll("[data-pal]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.pal === state.palette)));
+      panel.querySelectorAll("[data-font]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.font === state.font)));
+    }
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) panel.querySelector(".demo-tema__close").focus();
+    }
+
+    btn.addEventListener("click", () => setOpen(panel.hidden));
+    panel.querySelector(".demo-tema__close").addEventListener("click", () => { setOpen(false); btn.focus(); });
+
+    panel.addEventListener("click", (e) => {
+      const pBtn = e.target.closest("[data-pal]");
+      if (pBtn) { state.palette = pBtn.dataset.pal; applyTheme(); syncPressed(); return; }
+      const fBtn = e.target.closest("[data-font]");
+      if (fBtn) { state.font = fBtn.dataset.font; applyTheme(); syncPressed(); }
+    });
+
+    panel.querySelector(".demo-tema__reset").addEventListener("click", () => {
+      state = { palette: "bordeaux", font: "editoriale" };
+      applyTheme();
+      syncPressed();
+    });
+
+    const copyBtn = panel.querySelector(".demo-tema__copy");
+    copyBtn.addEventListener("click", () => {
+      const css = buildCssSnippet();
+      try { navigator.clipboard.writeText(css).catch(() => {}); } catch (_) {}
+      copyBtn.textContent = "CSS copiato!";
+      setTimeout(() => { copyBtn.textContent = "Copia CSS :root"; }, 2200);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountUI);
+  } else {
+    mountUI();
+  }
+})();
