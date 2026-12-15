@@ -401,8 +401,8 @@ em { font-style: italic; }
 .viewer__nav--prev { left: -28px; }
 .viewer__nav--next { right: -28px; }
 .viewer__dock {
-  position: absolute; z-index: 6; left: 50%; bottom: -36px; transform: translateX(-50%);
-  display: flex; gap: 8px; max-width: calc(100% - 32px); padding: 12px 10px; border-radius: 22px; overflow-x: auto; scrollbar-width: none;
+  position: relative; z-index: 6; margin: 20px auto 0;
+  display: flex; gap: 8px; width: max-content; max-width: calc(100% - 32px); padding: 12px 10px; border-radius: 22px; overflow-x: auto; scrollbar-width: none;
 }
 .viewer__dock::-webkit-scrollbar { display: none; }
 .viewer__thumb {
@@ -473,7 +473,7 @@ em { font-style: italic; }
   .catview__caption { flex-basis: 100%; font-size: 15px; }
   .catview__aura { inset: 18% -20% 20% -20%; }
   /* La foto non supera l'altezza disponibile: barra, titolo e miniature restano nello schermo. */
-  .viewer { width: min(calc(100% - 18px), 760px, calc((100svh - 330px) * 4 / 3)); margin-inline: auto; }
+  .viewer { width: min(calc(100% - 18px), 760px, calc((100svh - 400px) * 4 / 3)); margin-inline: auto; }
   .viewer .stack__card[data-pos="1"] { transform: translate3d(5%, 2%, 0) rotate(calc(4deg - var(--lift) * 4deg)) scale(calc(.94 + var(--lift) * .06)); }
   .viewer .stack__card[data-pos="2"] { transform: translate3d(9%, 4%, 0) rotate(7deg) scale(.88); }
   .viewer__nav { width: 44px; height: 44px; margin-top: -22px; }
