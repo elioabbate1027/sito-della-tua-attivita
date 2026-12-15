@@ -1,6 +1,8 @@
 # Sito della tua attività (AI-Ready Starter)
 
-Template statico open source (HTML, CSS, JavaScript vanilla) per creare in pochi minuti il sito vetrina di un'attività locale, bottega, laboratorio, ristorante o studio — pronto per essere personalizzato a mano oppure **direttamente da un'AI** (Claude, ChatGPT, Antigravity, Cursor).
+Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **attività locali, negozi, ristoranti, pasticcerie e laboratori artigianali** — pronto per essere personalizzato a mano oppure **direttamente da un'AI** (Claude, ChatGPT, Antigravity, Cursor).
+
+> **Ambito d'uso:** questo layout è ottimizzato per attività B2C/locali (catalogo fotografico, orari con stato *"Aperto ora"*, WhatsApp e Google Maps). Per aziende industriali B2B o studi professionali è preferibile usare un layout dedicato.
 
 - **Demo live (GitHub Pages):** https://elioabbate1027.github.io/sito-della-tua-attivita/
 
