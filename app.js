@@ -12,16 +12,7 @@ const Contact = Object.freeze({
 
 const TIME_ZONE = 'Europe/Rome';
 
-/** Fasce orarie in minuti dalla mezzanotte; indice 0 = domenica (come Date#getDay). */
-const OPENING_HOURS = Object.freeze([
-  { name: 'Domenica', short: 'Dom', ranges: [[420, 780]] },
-  { name: 'Lunedì', short: 'Lun', ranges: [] },
-  { name: 'Martedì', short: 'Mar', ranges: [[420, 810]] },
-  { name: 'Mercoledì', short: 'Mer', ranges: [[420, 810]] },
-  { name: 'Giovedì', short: 'Gio', ranges: [[420, 810]] },
-  { name: 'Venerdì', short: 'Ven', ranges: [[420, 810]] },
-  { name: 'Sabato', short: 'Sab', ranges: [[420, 810], [1020, 1140]] },
-]);
+/* OPENING_HOURS è definito in dati.js */
 
 /** Ordine di visualizzazione della settimana: da lunedì a domenica. */
 const WEEK_ORDER = Object.freeze([1, 2, 3, 4, 5, 6, 0]);

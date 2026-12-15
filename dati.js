@@ -22,6 +22,17 @@ const ATTIVITA = Object.freeze({
   reviewHref: "https://www.google.com/maps",
 });
 
+/** Fasce orarie in minuti dalla mezzanotte; indice 0 = domenica (come Date#getDay). */
+const OPENING_HOURS = Object.freeze([
+  { name: "Domenica", short: "Dom", ranges: [[420, 780]] },
+  { name: "Lunedì", short: "Lun", ranges: [] },
+  { name: "Martedì", short: "Mar", ranges: [[420, 810]] },
+  { name: "Mercoledì", short: "Mer", ranges: [[420, 810]] },
+  { name: "Giovedì", short: "Gio", ranges: [[420, 810]] },
+  { name: "Venerdì", short: "Ven", ranges: [[420, 810]] },
+  { name: "Sabato", short: "Sab", ranges: [[420, 810], [1020, 1140]] },
+]);
+
 const CATEGORIE = [
   ["classici", "I nostri classici"],
   ["specialita", "Specialità della casa"],

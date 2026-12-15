@@ -27,13 +27,13 @@ Applica le modifiche in questo ordine:
    - Imposta `demoTema: false` in `ATTIVITA` così il selettore "Tema demo" non appare sul sito finale.
    - Chiedi all'utente se vuole mantenere attivo `accessibilitaWidget: true` (pannello accessibilità locale, zero tracker) oppure disattivarlo (`false`).
    - Aggiorna `ATTIVITA` (nome, sottotitolo, `titoloPagina`, indirizzo, telefono, WhatsApp, email, Maps, social).
+   - Aggiorna `OPENING_HOURS` (indice `0` = Domenica, `1` = Lunedì ... `6` = Sabato; orari in minuti dalla mezzanotte, es. `09:00` = `540`, `13:30` = `810`).
    - Aggiorna `CATEGORIE` (slug e titolo visibile) e `DESCR_CATEGORIE`.
 2. **`foto.js`**:
    - Aggiorna `FOTO` con le nuove categorie e i nomi dei file presenti in `foto/<slug>/`.
    - Se l'utente ha aggiunto foto reali in `foto/<slug>/`, esegui `python3 scripts/ottimizza_foto.py` per generare le miniature in `mini/` e aggiornare `FOTO` automaticamente.
    - Aggiorna `COPERTINE`, `DESCRIZIONI` e `CHIUSURE` se richiesto.
 3. **`app.js`**:
-   - Aggiorna `OPENING_HOURS` (ricorda: indice `0` = Domenica, `1` = Lunedì ... `6` = Sabato; gli orari sono in minuti dalla mezzanotte, es. `09:00` = `540`, `13:30` = `810`).
    - Aggiorna `EVENT_SLIDES` con immagini valide presenti nella repo.
 4. **`stile.css`**:
    - Se l'utente ha scelto nuovi colori, aggiorna le variabili CSS in `:root` (`--cream`, `--flour`, `--line`, `--bordeaux`, `--wine`, `--ink`, `--blush`, ecc.) verificando che il contrasto testo/sfondo resti almeno 4.5:1.

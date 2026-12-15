@@ -179,6 +179,7 @@
     if (metaTheme) metaTheme.setAttribute("content", pal.vars["--bordeaux"]);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     syncSvgImages();
+    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
   }
 
   function buildCssSnippet() {
