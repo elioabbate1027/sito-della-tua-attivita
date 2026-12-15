@@ -6,6 +6,7 @@
 
 const ATTIVITA = Object.freeze({
   demoTema: true, // Imposta false sul sito reale per nascondere il selettore "Tema demo"
+  accessibilitaWidget: true, // Imposta false per nascondere il pannello Accessibilità locale
   nome: "Bottega Artigiana",
   sottotitolo: "Laboratorio & Negozio",
   titoloPagina: "Bottega Artigiana | Sito Demo per Attività",
