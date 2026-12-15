@@ -113,9 +113,64 @@
     if (saved && FONTS.some((f) => f.id === saved.font)) state.font = saved.font;
   } catch (_) {}
 
+  const svgCache = new Map();
+  let currentPalette = PALETTES[0];
+
+  function recolorSvgText(svgText, pal) {
+    const map = {
+      "#1f4d3a": pal.vars["--bordeaux"],
+      "#2a634b": pal.vars["--wine"],
+      "#f5f7f4": pal.vars["--cream"],
+      "#c8dfd3": pal.vars["--blush"],
+      "#e6ece4": pal.vars["--flour"],
+      "#cfdbcc": pal.vars["--line"],
+      "#ebf1ea": pal.vars["--cream-deep"],
+      "#dce6da": pal.vars["--blush-2"],
+      "#e2ebe0": pal.vars["--flour"],
+      "#c8d6c5": pal.vars["--line"],
+      "#173628": pal.vars["--ink-soft"],
+    };
+    let out = svgText;
+    Object.entries(map).forEach(([srcHex, dstHex]) => {
+      out = out.split(srcHex).join(dstHex);
+    });
+    return out;
+  }
+
+  function syncSvgImages() {
+    if (location.protocol === "file:") return;
+    document.querySelectorAll("img").forEach((img) => {
+      const raw = img.getAttribute("src") || "";
+      const orig = img.dataset.origSvg || (raw.endsWith(".svg") && !raw.includes("/social/") ? raw : "");
+      if (!orig) return;
+      img.dataset.origSvg = orig;
+      if (currentPalette.id === "salvia") {
+        if (img.getAttribute("src") !== orig) img.setAttribute("src", orig);
+        return;
+      }
+      const apply = (txt) => {
+        const uri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(recolorSvgText(txt, currentPalette));
+        if (img.getAttribute("src") !== uri) img.setAttribute("src", uri);
+      };
+      if (svgCache.has(orig)) {
+        apply(svgCache.get(orig));
+      } else {
+        fetch(orig)
+          .then((r) => (r.ok ? r.text() : ""))
+          .then((txt) => {
+            if (!txt) return;
+            svgCache.set(orig, txt);
+            apply(txt);
+          })
+          .catch(() => {});
+      }
+    });
+  }
+
   function applyTheme() {
     const pal = PALETTES.find((p) => p.id === state.palette) || PALETTES[0];
     const fnt = FONTS.find((f) => f.id === state.font) || FONTS[0];
+    currentPalette = pal;
     const root = document.documentElement;
     Object.entries(pal.vars).forEach(([k, v]) => root.style.setProperty(k, v));
     root.style.setProperty("--f-display", fnt.display);
@@ -123,6 +178,7 @@
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute("content", pal.vars["--bordeaux"]);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    syncSvgImages();
   }
 
   function buildCssSnippet() {
@@ -177,6 +233,10 @@
     wrap.appendChild(panel);
     wrap.appendChild(btn);
     document.body.appendChild(wrap);
+    syncSvgImages();
+
+    const observer = new MutationObserver(() => syncSvgImages());
+    observer.observe(document.body, { childList: true, subtree: true });
 
     function syncPressed() {
       panel.querySelectorAll("[data-pal]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.pal === state.palette)));
