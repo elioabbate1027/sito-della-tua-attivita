@@ -1227,6 +1227,7 @@ class SiteHeader {
   start() {
     this.toggle.addEventListener('click', () => this.#setMenu(this.toggle.getAttribute('aria-expanded') !== 'true'));
     this.menu.addEventListener('click', (event) => { if (event.target.closest('a')) this.#setMenu(false); });
+    window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches && !this.menu.hidden) this.#setMenu(false); });
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !this.menu.hidden) { this.#setMenu(false); this.toggle.focus(); } });
   }
 

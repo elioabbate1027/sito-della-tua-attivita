@@ -46,5 +46,5 @@ Applica le modifiche in questo ordine:
 
 Prima di dichiarare il lavoro completato:
 - Controlla che ogni file immagine referenziato in `index.html`, `foto.js` e `EVENT_SLIDES` esista davvero su disco.
-- Verifica la sintassi JavaScript (`node --check dati.js foto.js app.js` se Node è disponibile).
+- Verifica la sintassi JavaScript (`node --check dati.js foto.js app.js accessibilita.js tema-demo.js` se Node è disponibile).
 - Avvia un server locale (`python3 -m http.server 8000`) e verifica che la home, l'apertura delle categorie, gli orari dinamici e `privacy.html` funzionino senza errori in console.
