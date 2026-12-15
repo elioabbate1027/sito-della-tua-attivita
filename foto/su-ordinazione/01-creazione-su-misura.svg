@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e4dc"/>
+      <stop offset="100%" stop-color="#e6cfc5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="400" cy="250" r="95" fill="none" stroke="#5e1725" stroke-opacity="0.25" stroke-width="2"/>
+  <path d="M355 275l35-42 28 32 22-24 40 34H355z" fill="#5e1725" fill-opacity="0.22"/>
+  <circle cx="435" cy="220" r="14" fill="#5e1725" fill-opacity="0.22"/>
+  <text x="400" y="405" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#5e1725">Creazione su Misura</text>
+  <text x="400" y="445" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" letter-spacing="2" fill="#5e1725" fill-opacity="0.72">IMMAGINE SEGNAPOSTO</text>
+</svg>

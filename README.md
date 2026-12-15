@@ -1,0 +1,43 @@
+# Sito della tua attività (AI-Ready Starter)
+
+Template statico open source (HTML, CSS, JavaScript vanilla) per creare in pochi minuti il sito vetrina di un'attività locale, bottega, laboratorio, ristorante o studio — pronto per essere personalizzato a mano oppure **direttamente da un'AI** (Claude, ChatGPT, Antigravity, Cursor).
+
+- **Demo live (GitHub Pages):** https://elioabbate1027.github.io/sito-della-tua-attivita/
+
+## Caratteristiche principali
+- **Zero dipendenze / zero build:** solo file statici caricabili su qualsiasi hosting (GitHub Pages, Netlify, Cloudflare Pages, OVH, IONOS, Aruba).
+- **Separazione contenuti / codice:** nome attività, contatti e categorie in [`dati.js`](dati.js), elenco foto e chiusure straordinarie in [`foto.js`](foto.js).
+- **Accessibile e responsive:** progettato secondo le linee guida WCAG 2.1 AA (navigazione da tastiera, gestione focus nei modali, contrasti verificati, supporto `prefers-reduced-motion`).
+- **Orari dinamici:** badge in tempo reale *"Aperto ora / Chiuso"* basato su giorno, fascia oraria e chiusure straordinarie.
+- **Privacy-first:** font locali in [`font/`](font/), nessun cookie di profilazione o tracker esterni.
+- **Pronto per l'AI:** include [`PROMPT.md`](PROMPT.md) e [`CLAUDE.md`](CLAUDE.md) per guidare qualsiasi assistente AI nella personalizzazione completa.
+
+## Come usarlo con la tua AI preferita
+1. Clona o scarica questo repository:
+   ```bash
+   git clone https://github.com/elioabbate1027/sito-della-tua-attivita.git
+   cd sito-della-tua-attivita
+   ```
+2. Apri la cartella con Claude Code, Antigravity, Cursor (oppure carica `PROMPT.md` su Claude / ChatGPT) e scrivi:
+   > *"Leggi `PROMPT.md` e crea il sito per la mia attività."*
+3. Rispondi alle domande dell'AI (nome, contatti, orari, categorie, colori) e metti le tue immagini nelle cartelle dentro `foto/`.
+4. Se aggiungi foto reali, genera le miniature e aggiorna `foto.js` automaticamente:
+   ```bash
+   python3 scripts/ottimizza_foto.py
+   ```
+
+## Personalizzazione manuale rapida
+- **Dati e categorie:** modifica [`dati.js`](dati.js)
+- **Foto e chiusure:** modifica [`foto.js`](foto.js) (o usa `scripts/ottimizza_foto.py`)
+- **Orari di apertura:** aggiorna `OPENING_HOURS` in [`app.js`](app.js)
+- **Colori e font:** modifica le variabili CSS in `:root` dentro [`stile.css`](stile.css)
+- **Testi principali e SEO:** modifica [`index.html`](index.html) e [`privacy.html`](privacy.html)
+
+## Anteprima locale
+```bash
+python3 -m http.server 8000
+```
+Poi apri `http://localhost:8000` nel browser.
+
+## Licenza
+Distribuito con licenza [MIT](LICENSE).
