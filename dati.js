@@ -1,7 +1,9 @@
 /* ==========================================================================
    DATI E CONFIGURAZIONE DELLA TUA ATTIVITA'
-   Modifica questo file (insieme a foto.js e index.html) o chiedi all'AI
-   seguendo PROMPT.md di aggiornarlo automaticamente per te.
+   Modifica questo file (insieme a foto.js) o chiedi all'AI seguendo PROMPT.md
+   di aggiornarlo automaticamente per te.
+   Nome, indirizzo, telefono ed email qui sotto vengono riportati in tutte le
+   pagine da compila.js: i testi lunghi e i meta restano in index.html.
    ========================================================================== */
 
 const ATTIVITA = Object.freeze({

@@ -31,6 +31,7 @@ Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **attiv
 
 ## Personalizzazione manuale rapida
 - **Dati, orari e categorie:** modifica [`dati.js`](dati.js)
+- **Nome e contatti (`compila.js`):** i valori in [`dati.js`](dati.js) — nome, indirizzo, telefono, email — vengono riportati in tutte le pagine da [`compila.js`](compila.js): non serve ricopiarli nell'HTML
 - **Foto e chiusure:** modifica [`foto.js`](foto.js) (o usa `scripts/ottimizza_foto.py`)
 - **Colori e font:** scegli dal pannello *Tema demo*, clicca *"Copia CSS :root"*, incolla in [`stile.css`](stile.css) e imposta `demoTema: false` in [`dati.js`](dati.js)
 - **Testi principali e SEO:** modifica [`index.html`](index.html) e [`privacy.html`](privacy.html)
