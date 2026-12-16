@@ -2,6 +2,19 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Su GitHub Pages un indirizzo annidato (due o piu' cartelle) fa risolvere i
+   percorsi relativi di questa pagina nella cartella sbagliata: li riporto
+   alla radice del sito.
+   Su un dominio tuo il 404 dipende dal server (es. ErrorDocument di Apache):
+   qui i percorsi restano come sono. */
+(function () {
+  var pezzi = location.pathname.split("/").filter(Boolean);
+  if (location.hostname.slice(-10) === ".github.io" && pezzi.length > 1) {
+    document.write('<base href="/' + pezzi[0] + '/">');
+  }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pagina non trovata | Bottega Artigiana</title>
 <meta name="robots" content="noindex">

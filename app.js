@@ -371,7 +371,8 @@ class CardStack {
       return;
     }
     this.#throwTop(fling < 0 ? StackPos.OUT_LEFT : StackPos.OUT_RIGHT);
-    this.current = (this.current + 1) % this.slides.length;
+    /* trascinare a sinistra va avanti, a destra torna indietro */
+    this.current = (this.current - fling + this.slides.length) % this.slides.length;
     this.#layout();
     this.onChange(this.current);
   }

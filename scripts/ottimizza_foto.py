@@ -5,6 +5,8 @@ e aggiorna automaticamente l'oggetto FOTO in foto.js.
 Uso:
   python3 scripts/ottimizza_foto.py
   python3 scripts/ottimizza_foto.py --dry-run
+
+Le immagini in foto/ e in mini/ vengono sovrascritte: fai una copia prima.
 """
 
 from __future__ import annotations
@@ -35,12 +37,13 @@ except ImportError:
 HAS_SIPS = shutil.which("sips") is not None
 
 
-def resize_image(src: Path, dst: Path, max_width: int) -> None:
+def resize_image(src: Path, dst: Path, max_width: int) -> bool:
+    """Scrive dst ridimensionata. Restituisce False se ha solo copiato src."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     if src.suffix.lower() == ".svg":
         if src != dst:
             shutil.copy2(src, dst)
-        return
+        return True
 
     if HAS_PIL:
         with Image.open(src) as img:
@@ -55,21 +58,22 @@ def resize_image(src: Path, dst: Path, max_width: int) -> None:
                     img = img.convert("RGB")
                 save_kwargs["quality"] = 84
             img.save(dst, **save_kwargs)
-        return
+        return True
 
     if HAS_SIPS:
         if src != dst:
             shutil.copy2(src, dst)
-        subprocess.run(
+        esito = subprocess.run(
             ["sips", "--resampleWidth", str(max_width), str(dst)],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             check=False,
         )
-        return
+        return esito.returncode == 0
 
     if src != dst:
         shutil.copy2(src, dst)
+    return False
 
 
 def scan_categories() -> dict[str, list[str]]:
@@ -135,7 +139,10 @@ def main() -> int:
 
     backend = "Pillow" if HAS_PIL else ("sips (macOS)" if HAS_SIPS else "copia semplice (installa Pillow per ridimensionare)")
     print(f"Modalità immagini: {backend}")
+    if not HAS_PIL and not HAS_SIPS:
+        print("Attenzione: nessuna immagine verra' ridimensionata.")
 
+    copie = 0
     for cat, files in mapping.items():
         cat_dir = FOTO_DIR / cat
         mini_dir = cat_dir / "mini"
@@ -147,7 +154,8 @@ def main() -> int:
                 continue
             if src.suffix.lower() in RASTER_EXTS:
                 resize_image(src, src, MAX_FULL_WIDTH)
-            resize_image(src, mini, MAX_MINI_WIDTH)
+            if not resize_image(src, mini, MAX_MINI_WIDTH):
+                copie += 1
 
     if not update_foto_js(mapping, args.dry_run):
         return 1
@@ -155,6 +163,9 @@ def main() -> int:
     if not args.dry_run:
         total = sum(len(v) for v in mapping.values())
         print(f"Fatto: {len(mapping)} categorie, {total} immagini aggiornate in foto.js.")
+        if copie:
+            print(f"Attenzione: miniature copiate a piena risoluzione, non ridimensionate: {copie}.")
+            print("Installa Pillow (pip install Pillow) e rilancia lo script.")
     return 0
 
 

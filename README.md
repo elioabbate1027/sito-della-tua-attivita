@@ -42,6 +42,16 @@ python3 -m http.server 8000
 ```
 Poi apri `http://localhost:8000` nel browser.
 
+## Cosa sostituire prima di pubblicare
+- [ ] **`dati.js`**: nome, indirizzo, telefono, email, PEC, P.IVA e link social. Compaiono in tutte le pagine da soli, grazie a [`compila.js`](compila.js).
+- [ ] **`foto/<categoria>/`**: sostituisci i segnaposto con le tue foto (max ~1600 px), aggiungi il nome del file in [`foto.js`](foto.js) e lancia `python3 scripts/ottimizza_foto.py`, che rigenera anche le miniature.
+- [ ] **Link social e CV**: in `dati.js`, campi `linkedinHref`, `githubHref`, `cvHref`, `instagramHref`, `facebookHref`, `reviewHref`.
+- [ ] **`<title>`, meta description, canonical e `og:url`**: in `index.html` e `privacy.html`, cerca `esempio` e `elioabbate1027.github.io`.
+- [ ] **`privacy.html`**: titolare del trattamento e riferimenti reali.
+- [ ] **Pannelli demo**: metti `demoTema: false` e `accessibilitaWidget: false` in `dati.js` se non li vuoi sul sito pubblicato.
+- [ ] **File non necessari**: puoi cancellare `PROMPT.md`, `CLAUDE.md` e `AGENTS.md`.
+- [ ] **GitHub Pages**: repo → *Settings* → *Pages* → *Deploy from a branch* → `main` e cartella `/ (root)`.
+
 ## Licenza
 Distribuito con licenza [MIT](LICENSE) per il codice.
 I font in [`font/`](font/) sono di terze parti e usano la SIL Open Font License 1.1:
