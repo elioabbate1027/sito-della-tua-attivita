@@ -397,7 +397,7 @@ class Showcase {
     const succ = this.section.querySelector('[data-shelf-next]');
     const progress = this.section.querySelector('[data-shelf-progress]');
     box.innerHTML = this.categories.map((c) => `
-      <a class="card" href="/${c.slug}" data-slug="${c.slug}">
+      <a class="card" href="#${ROUTE_PREFIX}${c.slug}" data-slug="${c.slug}">
         <span class="dish__media skeleton"><img src="${c.cover.thumb}" data-full="${c.cover.src}" alt="" decoding="async" width="4" height="3"></span>
         <span class="card__txt"><span class="dish__name">${c.name}</span><span class="dish__more">Guarda le foto<span aria-hidden="true"> ›</span></span></span>
       </a>`).join('');
@@ -929,7 +929,7 @@ class CategoryPicker {
     this.label = root.querySelector(S.LABEL);
     this.list = root.querySelector(S.LIST);
     this.list.innerHTML = categories.map((category) => `
-      <li><a class="picker__item" href="/${category.slug}" data-pick="${category.slug}">${PICK_CHECK_ICON}<span>${category.name}</span></a></li>`).join('');
+      <li><a class="picker__item" href="#${ROUTE_PREFIX}${category.slug}" data-pick="${category.slug}">${PICK_CHECK_ICON}<span>${category.name}</span></a></li>`).join('');
     this.items = [...this.list.querySelectorAll(S.ITEM)];
   }
 
@@ -1081,7 +1081,9 @@ class CategoryView {
 
   static #canonical(path) {
     const link = document.querySelector('link[rel="canonical"]');
-    if (link && location.protocol.startsWith('http')) link.href = location.origin + '/' + path;
+    if (!link || !location.protocol.startsWith('http')) return;
+    /* Cartella del sito: regge anche in sottocartella (GitHub Pages) e se il repo viene rinominato. */
+    link.href = new URL('.', location.href).href + path;
   }
 
   requestClose() {

@@ -65,7 +65,6 @@ function descrizione(f, titolo) {
     if (!a) return;
     e.preventDefault();
     const num = ATTIVITA.telefonoDisplay;
-    try { navigator.clipboard.writeText(num).catch(function () {}); } catch (_) {}
     let b = document.getElementById("avviso");
     if (!b) {
       b = document.createElement("div");
@@ -73,10 +72,13 @@ function descrizione(f, titolo) {
       b.setAttribute("role", "status");
       document.body.appendChild(b);
     }
-    b.textContent = "Il nostro numero: " + num + " (copiato)";
-    b.classList.add("on");
-    clearTimeout(t);
-    t = setTimeout(() => b.classList.remove("on"), 3500);
+    const mostra = (ok) => {
+      b.textContent = "Il nostro numero: " + num + (ok ? " (copiato)" : " (copia automatica non riuscita: selezionalo a mano)");
+      b.classList.add("on");
+      clearTimeout(t);
+      t = setTimeout(() => b.classList.remove("on"), ok ? 3500 : 5000);
+    };
+    try { navigator.clipboard.writeText(num).then(() => mostra(true), () => mostra(false)); } catch (_) { mostra(false); }
   });
 })();
 
