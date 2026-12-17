@@ -44,6 +44,7 @@ Applica le modifiche in questo ordine:
    - In fondo c'è il blocco `@media print` che nasconde menu, pannelli e colori: se aggiungi sezioni nuove, valuta se aggiungerle lì.
 5. **`index.html`, `privacy.html`, `404.html`**:
    - `<title>`, `<meta name="description">`, `<link rel="canonical">`, i tag `og:*` (compreso `og:image`), `<meta name="theme-color">`, hero, testi delle sezioni, contatti e footer.
+   - **Togli le parole "Sito Demo"** da `<title>`, `og:title` e dal footer (es. «— Sito Demo Open Source»): sul sito vero non devono restare. `compila.js` non le rimuove da solo.
    - **Dati strutturati:** il blocco `<script type="application/ld+json">` (`LocalBusiness`) in `index.html` va aggiornato con gli stessi dati, orari compresi. `compila.js` lo riallinea solo se resta JSON valido, ma i motori di ricerca non sempre eseguono JavaScript: aggiornalo comunque.
    - `privacy.html`: titolare del trattamento e riferimenti reali.
    - Mantieni i percorsi relativi (`img/...`, `foto/...`, `stile.css`, `index.html`).
