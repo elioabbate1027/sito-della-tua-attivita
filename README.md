@@ -10,7 +10,7 @@ Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **attiv
 - **Zero dipendenze / zero build:** solo file statici caricabili su qualsiasi hosting (GitHub Pages, Netlify, Cloudflare Pages, OVH, IONOS, Aruba).
 - **Separazione contenuti / codice:** nome attività, contatti, orari e categorie in [`dati.js`](dati.js), elenco foto e chiusure straordinarie in [`foto.js`](foto.js).
 - **Accessibile e responsive:** progettato secondo le linee guida WCAG 2.1 AA (navigazione da tastiera, gestione focus nei modali, contrasti verificati, supporto `prefers-reduced-motion`), più un pannello opzionale locale in [`accessibilita.js`](accessibilita.js) (dimensione testo, alto contrasto, riduci animazioni, evidenzia link).
-- **Selettore Tema demo:** nella demo è incluso [`tema-demo.js`](tema-demo.js) per provare dal vivo 4 palette WCAG AA e 3 stili tipografici e copiare subito le variabili `:root` in [`stile.css`](stile.css) (disattivabile con `demoTema: false` in `dati.js`).
+- **Selettore Tema demo:** nella demo è incluso [`tema-demo.js`](tema-demo.js) per provare dal vivo 4 palette WCAG AA, 3 stili tipografici e 3 forme degli angoli e copiare subito le variabili `:root` in [`stile.css`](stile.css) (disattivabile con `demoTema: false` in `dati.js`).
 - **Orari dinamici:** badge in tempo reale *"Aperto ora / Chiuso"* basato su giorno, fascia oraria e chiusure straordinarie.
 - **Privacy-first:** font locali in [`font/`](font/), nessun cookie di profilazione o tracker esterni.
 - **Pronto per l'AI:** include [`PROMPT.md`](PROMPT.md), [`CLAUDE.md`](CLAUDE.md) e [`AGENTS.md`](AGENTS.md): l'assistente fa le domande (dati, orari, WhatsApp, dominio di pubblicazione, immagini) e personalizza il sito per intero.
@@ -35,7 +35,7 @@ Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **attiv
 - **Palette scura, stampa e condivisione:** nel pannello *Tema demo* c'è anche una palette notte con contrasti verificati; `@media print` fa uscire la pagina in bianco e nero senza menu e pannelli; il pulsante *Condividi* usa la condivisione nativa del telefono.
 - **Intervista AI aggiornata:** [`PROMPT.md`](PROMPT.md), [`CLAUDE.md`](CLAUDE.md) e [`AGENTS.md`](AGENTS.md) guidano l'assistente sulle domande da fare (dati, orari, WhatsApp, dominio di pubblicazione, immagini) e su cosa aggiornare, dati strutturati e anteprima delle condivisioni compresi. Per le immagini ti indirizza alla pagina `strumenti/anteprima.html`, che le crea con un pulsante.
 - **Foto e chiusure:** modifica [`foto.js`](foto.js) (o usa `scripts/ottimizza_foto.py`)
-- **Colori e font:** scegli dal pannello *Tema demo*, clicca *"Copia CSS :root"*, incolla in [`stile.css`](stile.css) e imposta `demoTema: false` in [`dati.js`](dati.js)
+- **Colori, font e forma:** scegli dal pannello *Tema demo*, clicca *"Copia CSS :root"*, incolla in [`stile.css`](stile.css) e imposta `demoTema: false` in [`dati.js`](dati.js)
 - **Testi principali e SEO:** modifica [`index.html`](index.html) e [`privacy.html`](privacy.html)
 
 ## Anteprima locale

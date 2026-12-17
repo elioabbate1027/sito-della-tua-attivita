@@ -15,7 +15,7 @@ Leggi e segui passo passo [PROMPT.md](PROMPT.md): fai prima l'intervista (identi
 - `foto.js`: `FOTO` (categorie → file immagini), `COPERTINE`, `DESCRIZIONI`, `CHIUSURE`.
 - `app.js`: logica UI (carosello categorie, galleria `CategoryView`, orari con `OpeningSchedule`/`HoursChart`/`OpenStatus`, carosello eventi `EVENT_SLIDES`, `BackgroundInert`), menu mobile.
 - `compila.js`: riallinea nome e contatti su tutte le pagine, aggiorna i dati strutturati se restano JSON validi, fa funzionare il pulsante *Condividi*.
-- `tema-demo.js`: 4 palette + la scura *Notte Salvia*, 3 stili font (attivo solo con `ATTIVITA.demoTema === true`).
+- `tema-demo.js`: 4 palette + la scura *Notte Salvia*, 3 stili font e 3 forme degli angoli (attivo solo con `ATTIVITA.demoTema === true`).
 - `accessibilita.js`: pannello locale accessibilità (testo, contrasto, riduci animazioni, evidenzia link; zero tracker).
 - `stile.css`: design system a variabili in `:root`, font locali in `font/`, foglio di stampa `@media print` in fondo.
 - Forma degli angoli: `--shape-k` moltiplica i raggi (1 = com'è ora), `--shape-pill` vale per i pulsanti; il pannello *Tema demo* ha la voce *Forma*.
