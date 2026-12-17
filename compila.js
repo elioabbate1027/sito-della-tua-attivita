@@ -8,6 +8,7 @@
 
    Va caricato per ultimo, dopo dati.js e app.js.
 
+   In piu' fa funzionare il pulsante "Condividi" e quello di WhatsApp.
    shortcut: qui sotto sono elencati i testi del demo. Se modifichi quei testi
    nell'HTML, la voce corrispondente non trova piu' nulla e la pagina resta
    com'e': in quel caso aggiorna anche l'HTML a mano. Da rivedere se un giorno
@@ -70,8 +71,54 @@
         if (nuovo !== null) el.setAttribute(nome, nuovo);
       });
     });
+
+    /* Dati strutturati per Google: li aggiorno solo se restano JSON validi */
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (blocco) {
+      const nuovo = nuovoValore(blocco.textContent);
+      if (nuovo === null) return;
+      try {
+        JSON.parse(nuovo);
+        blocco.textContent = nuovo;
+      } catch (_) {}
+    });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvia);
-  else avvia();
+  /* ---- Condividi la pagina: condivisione nativa dove c'è, altrimenti copia il link ---- */
+  function avviaCondividi() {
+    const bottone = document.querySelector("[data-condividi]");
+    if (!bottone) return;
+    const etichetta = bottone.textContent.trim();
+    bottone.addEventListener("click", () => {
+      const esito = (ok) => {
+        if (ok === null) return;
+        bottone.textContent = ok ? "Link copiato" : "Copia non riuscita: copia l'indirizzo dalla barra";
+        setTimeout(() => { bottone.textContent = etichetta; }, ok ? 2200 : 4500);
+      };
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: location.href }).then(() => esito(null), () => esito(null));
+        return;
+      }
+      try { navigator.clipboard.writeText(location.href).then(() => esito(true), () => esito(false)); } catch (_) { esito(false); }
+    });
+  }
+
+  /* ---- WhatsApp: il pulsante compare solo se in dati.js c'è un indirizzo wa.me ---- */
+  function avviaWhatsapp() {
+    const link = document.querySelector("[data-whatsapp]");
+    if (!link) return;
+    if (ATTIVITA.whatsappHref) {
+      link.href = ATTIVITA.whatsappHref;
+      link.hidden = false;
+    } else {
+      link.remove();
+    }
+  }
+
+  function avviaExtra() {
+    avviaCondividi();
+    avviaWhatsapp();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { avvia(); avviaExtra(); });
+  else { avvia(); avviaExtra(); }
 })();

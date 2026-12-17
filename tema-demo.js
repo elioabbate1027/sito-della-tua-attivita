@@ -82,6 +82,34 @@
         "--cream-deep": "#eef1f4",
       },
     },
+    {
+      id: "notte-salvia",
+      nome: "Notte Salvia",
+      scheme: "dark",
+      vars: {
+        "--cream": "#0f1613",
+        "--flour": "#17201c",
+        "--line": "#29372f",
+        "--bordeaux": "#1a2a24",
+        "--wine": "#8fc7a6",
+        "--mauve": "#90a99b",
+        "--text-2": "#c2d2c8",
+        "--ink": "#e9f1ec",
+        "--ink-soft": "#d4e2d9",
+        "--blush": "#cfe3d7",
+        "--blush-2": "#21312a",
+        "--cream-light": "#16211c",
+        "--cream-deep": "#0a0f0c",
+        /* nel tema scuro i pannelli sono scuri: il testo sopra non può essere --cream */
+        "--on-dark": "#eef5f0",
+        "--surface-strong": "#070b09",
+        "--chip-bg": "#cfe3d7",
+        /* il vetro smerigliato e il verde "aperto ora" devono seguire il fondo scuro */
+        "--glass": "rgba(15, 22, 19, .65)",
+        "--open": "#8fe0ae",
+        "--open-light": "#a8e8c0",
+      },
+    },
   ];
 
   const FONTS = [
@@ -173,6 +201,8 @@
     currentPalette = pal;
     const root = document.documentElement;
     Object.entries(pal.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+    /* fa combaciare scrollbar, campi e menu di sistema con la palette scelta */
+    root.style.colorScheme = pal.scheme === "dark" ? "dark" : "light";
     root.style.setProperty("--f-display", fnt.display);
     root.style.setProperty("--f-body", fnt.body);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -186,6 +216,7 @@
     const pal = PALETTES.find((p) => p.id === state.palette) || PALETTES[0];
     const fnt = FONTS.find((f) => f.id === state.font) || FONTS[0];
     const lines = Object.entries(pal.vars).map(([k, v]) => `  ${k}: ${v};`);
+    lines.push(`  color-scheme: ${pal.scheme === "dark" ? "dark" : "light"};`);
     lines.push(`  --f-display: ${fnt.display};`);
     lines.push(`  --f-body: ${fnt.body};`);
     return `:root {\n${lines.join("\n")}\n}`;

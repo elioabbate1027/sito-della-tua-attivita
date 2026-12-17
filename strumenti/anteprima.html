@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immagini per le condivisioni</title>
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="stylesheet" href="../stile.css">
+<style>
+  .strumenti { width: min(100%, 1100px); margin-inline: auto; padding: clamp(20px, 4vw, 48px) var(--gutter) 80px; }
+  .strumenti h1 { font: 500 clamp(26px, 3.4vw, 40px)/1.15 var(--f-display); margin: 0 0 12px; }
+  .strumenti p, .strumenti li { line-height: 1.6; }
+  .strumenti ol { padding-left: 1.2em; }
+  .strumenti code { background: var(--flour); padding: 2px 6px; border-radius: 6px; font-size: .95em; }
+  .strumenti__riga { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0; }
+  .strumenti__riga label { font-weight: 500; }
+  .strumenti input[type="text"], .strumenti input[type="file"] { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--cream-light); color: var(--ink); max-width: 100%; }
+  .strumenti__tela { margin: 26px 0; }
+  .strumenti__tela h2 { font: 600 18px/1.3 var(--f-body); margin: 0 0 8px; }
+  .strumenti__tela canvas { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; display: block; }
+  .strumenti__tela canvas[data-quadrata] { width: min(320px, 60vw); }
+  .strumenti__scaricamenti { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .strumenti__nota { border-left: 4px solid var(--wine); padding-left: 14px; color: var(--text-2); }
+</style>
+</head>
+<body>
+<main class="strumenti">
+  <h1>Immagini per le condivisioni</h1>
+  <p class="strumenti__nota">
+    Questa pagina non fa parte del sito: serve solo a te. Crea l'immagine che appare quando qualcuno
+    condivide il link su WhatsApp o LinkedIn, e l'icona che compare sul telefono.
+    Quando hai finito puoi anche cancellare questa pagina.
+  </p>
+
+  <ol>
+    <li>Nome e colori sono già quelli del tuo sito: arrivano da <code>dati.js</code> e <code>stile.css</code>.</li>
+    <li>Se hai un logo, scegli il file qui sotto (meglio se quadrato, con lo sfondo trasparente). Se non lo hai, uso le iniziali del nome.</li>
+    <li>Premi i pulsanti <strong>Scarica</strong>: i file escono già con il nome giusto, nella cartella <em>Download</em> del tuo computer.</li>
+    <li>Spostali dove ti dice questa pagina, rispondendo <strong>Sostituisci</strong> quando il computer chiede se vuoi rimpiazzare il file esistente.</li>
+  </ol>
+
+  <div class="strumenti__riga">
+    <label for="logo">Il tuo logo (facoltativo)</label>
+    <input type="file" id="logo" accept="image/*">
+  </div>
+  <div class="strumenti__riga">
+    <label for="indirizzo">Indirizzo del sito (facoltativo)</label>
+    <input type="text" id="indirizzo" placeholder="es. www.mionegozio.it">
+  </div>
+
+  <div class="strumenti__tela">
+    <h2>Anteprima del link — 1200 × 630</h2>
+    <canvas id="tela-link" width="1200" height="630"></canvas>
+    <div class="strumenti__scaricamenti">
+      <button class="btn btn--primary" type="button" data-scarica="link" data-nome="og.png">Scarica l'anteprima</button>
+    </div>
+    <p>Premi <strong>Scarica l'anteprima</strong>: il file si chiama già <code>og.png</code>.
+    Spostalo dalla cartella <em>Download</em> alla cartella principale del sito e rispondi <strong>Sostituisci</strong>.</p>
+  </div>
+
+  <div class="strumenti__tela">
+    <h2>Icona del telefono — 512 × 512</h2>
+    <canvas id="tela-icona" width="512" height="512" data-quadrata></canvas>
+    <div class="strumenti__scaricamenti">
+      <button class="btn btn--primary" type="button" data-scarica="icona" data-nome="icon-512.png">Scarica 512</button>
+      <button class="btn btn--outline" type="button" data-scarica="icona" data-nome="icon-192.png" data-lato="192">Scarica 192</button>
+      <button class="btn btn--outline" type="button" data-scarica="icona" data-nome="icon-180.png" data-lato="180">Scarica 180</button>
+    </div>
+    <p>I tre file si chiamano già <code>icon-512.png</code>, <code>icon-192.png</code> e <code>icon-180.png</code>:
+    mettili nella cartella <code>img/</code> del sito, sostituendo quelli che ci sono.</p>
+    <p class="strumenti__nota">Se stai facendo personalizzare il sito da un'AI, dopo averli sostituiti scrivile:
+    <em>«og.png e le icone in img/ sono aggiornati»</em>, così non deve più chiederteli.</p>
+  </div>
+</main>
+
+<script src="../dati.js"></script>
+<script>
+(function () {
+  const telaLink = document.getElementById("tela-link");
+  const telaIcona = document.getElementById("tela-icona");
+  if (!telaLink || !telaIcona) return;
+
+  const radice = getComputedStyle(document.documentElement);
+  const colore = (nome, ripiego) => (radice.getPropertyValue(nome).trim() || ripiego);
+  const font = getComputedStyle(document.body).fontFamily;
+
+  const nome = (typeof ATTIVITA !== "undefined" && ATTIVITA.nome) || "Il tuo nome";
+  const sottotitolo = (typeof ATTIVITA !== "undefined" && (ATTIVITA.sottotitolo || ATTIVITA.ruolo || ATTIVITA.disponibilita)) || "";
+  const campoIndirizzo = document.getElementById("indirizzo");
+  let logo = null;
+
+  /* ---------- testo su più righe ---------- */
+  function righe(ctx, testo, larghezza) {
+    const parole = String(testo).split(/\s+/);
+    const fuori = [];
+    let riga = "";
+    parole.forEach((parola) => {
+      const prova = riga ? riga + " " + parola : parola;
+      if (ctx.measureText(prova).width > larghezza && riga) {
+        fuori.push(riga);
+        riga = parola;
+      } else {
+        riga = prova;
+      }
+    });
+    if (riga) fuori.push(riga);
+    return fuori;
+  }
+
+  function disegnaLink() {
+    const ctx = telaLink.getContext("2d");
+    const largo = telaLink.width;
+    const alto = telaLink.height;
+    const bordeaux = colore("--bordeaux", "#14284b");
+    const accento = colore("--wine", "#254b82");
+    const chiaro = colore("--on-dark", colore("--cream", "#f4f6f9"));
+    const tenue = colore("--blush", "#dce6f5");
+
+    ctx.clearRect(0, 0, largo, alto);
+    ctx.fillStyle = bordeaux;
+    ctx.fillRect(0, 0, largo, alto);
+
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = accento;
+    ctx.beginPath();
+    ctx.arc(largo - 100, 40, 280, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 0.32;
+    ctx.beginPath();
+    ctx.arc(20, alto + 30, 190, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = tenue;
+    ctx.fillRect(80, 156, 76, 6);
+
+    ctx.fillStyle = chiaro;
+    ctx.font = "500 64px " + font;
+    ctx.textBaseline = "top";
+    let y = 196;
+    righe(ctx, nome, largo - 160).forEach((riga) => {
+      ctx.fillText(riga, 80, y);
+      y += 72;
+    });
+
+    if (sottotitolo) {
+      ctx.fillStyle = tenue;
+      ctx.font = "400 28px " + font;
+      y += 8;
+      righe(ctx, sottotitolo, largo - 200).slice(0, 2).forEach((riga) => {
+        ctx.fillText(riga, 80, y);
+        y += 40;
+      });
+    }
+
+    const indirizzo = (campoIndirizzo && campoIndirizzo.value.trim()) || "";
+    ctx.fillStyle = tenue;
+    ctx.font = "400 21px " + font;
+    ctx.globalAlpha = 0.85;
+    ctx.fillText(indirizzo, 80, alto - 86);
+    ctx.globalAlpha = 1;
+  }
+
+  function disegnaIcona() {
+    const ctx = telaIcona.getContext("2d");
+    const lato = telaIcona.width;
+    const bordeaux = colore("--bordeaux", "#14284b");
+    const chiaro = colore("--blush", "#dce6f5");
+    const raggio = lato * 0.22;
+
+    ctx.clearRect(0, 0, lato, lato);
+    ctx.fillStyle = bordeaux;
+    ctx.beginPath();
+    ctx.moveTo(raggio, 0);
+    ctx.arcTo(lato, 0, lato, lato, raggio);
+    ctx.arcTo(lato, lato, 0, lato, raggio);
+    ctx.arcTo(0, lato, 0, 0, raggio);
+    ctx.arcTo(0, 0, lato, 0, raggio);
+    ctx.closePath();
+    ctx.fill();
+
+    if (logo && logo.complete && logo.naturalWidth) {
+      const latoLogo = lato * 0.64;
+      const rapporto = logo.naturalWidth / logo.naturalHeight;
+      const larghezza = rapporto >= 1 ? latoLogo : latoLogo * rapporto;
+      const altezza = rapporto >= 1 ? latoLogo / rapporto : latoLogo;
+      ctx.drawImage(logo, (lato - larghezza) / 2, (lato - altezza) / 2, larghezza, altezza);
+      return;
+    }
+
+    const iniziali = nome.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
+    ctx.fillStyle = chiaro;
+    ctx.font = "600 " + Math.round(lato * 0.4) + "px " + font;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(iniziali, lato / 2, lato / 2 + lato * 0.02);
+    ctx.textAlign = "start";
+    ctx.textBaseline = "top";
+  }
+
+  /* ---------- scaricamento ---------- */
+  function scarica(tela, nomeFile, lato) {
+    const sorgente = tela;
+    let disegno = tela;
+    if (lato && lato !== tela.width) {
+      const ridotta = document.createElement("canvas");
+      ridotta.width = lato;
+      ridotta.height = lato;
+      ridotta.getContext("2d").drawImage(tela, 0, 0, lato, lato);
+      disegno = ridotta;
+    }
+    if (sorgente.toBlob) {
+      disegno.toBlob((blob) => salva(blob, nomeFile), "image/png");
+    } else {
+      salva(null, nomeFile);
+    }
+  }
+
+  function salva(blob, nomeFile) {
+    if (!blob) {
+      alert("Il browser non riesce a salvare l'immagine. Prova con Chrome, Safari, Edge o Firefox aggiornati.");
+      return;
+    }
+    const indirizzo = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = indirizzo;
+    a.download = nomeFile;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(indirizzo), 4000);
+  }
+
+  document.querySelectorAll("[data-scarica]").forEach((bottone) => {
+    bottone.addEventListener("click", () => {
+      if (bottone.dataset.scarica === "link") scarica(telaLink, bottone.dataset.nome);
+      else scarica(telaIcona, bottone.dataset.nome, Number(bottone.dataset.lato || 0));
+    });
+  });
+
+  const campoLogo = document.getElementById("logo");
+  if (campoLogo) {
+    campoLogo.addEventListener("change", () => {
+      const file = campoLogo.files && campoLogo.files[0];
+      if (!file) { logo = null; disegnaIcona(); return; }
+      const lettore = new FileReader();
+      lettore.onload = () => {
+        const immagine = new Image();
+        immagine.onload = () => { logo = immagine; disegnaIcona(); };
+        immagine.src = lettore.result;
+      };
+      lettore.readAsDataURL(file);
+    });
+  }
+  if (campoIndirizzo) campoIndirizzo.addEventListener("input", disegnaLink);
+
+  disegnaLink();
+  disegnaIcona();
+  /* il font locale può arrivare dopo il primo disegno: ridisegno quando è pronto */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { disegnaLink(); disegnaIcona(); });
+})();
+</script>
+</body>
+</html>

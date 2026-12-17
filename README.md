@@ -13,7 +13,7 @@ Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **attiv
 - **Selettore Tema demo:** nella demo è incluso [`tema-demo.js`](tema-demo.js) per provare dal vivo 4 palette WCAG AA e 3 stili tipografici e copiare subito le variabili `:root` in [`stile.css`](stile.css) (disattivabile con `demoTema: false` in `dati.js`).
 - **Orari dinamici:** badge in tempo reale *"Aperto ora / Chiuso"* basato su giorno, fascia oraria e chiusure straordinarie.
 - **Privacy-first:** font locali in [`font/`](font/), nessun cookie di profilazione o tracker esterni.
-- **Pronto per l'AI:** include [`PROMPT.md`](PROMPT.md) e [`CLAUDE.md`](CLAUDE.md) per guidare qualsiasi assistente AI nella personalizzazione completa.
+- **Pronto per l'AI:** include [`PROMPT.md`](PROMPT.md), [`CLAUDE.md`](CLAUDE.md) e [`AGENTS.md`](AGENTS.md): l'assistente fa le domande (dati, orari, WhatsApp, dominio di pubblicazione, immagini) e personalizza il sito per intero.
 
 ## Come usarlo con la tua AI preferita
 1. Clona o scarica questo repository:
@@ -32,6 +32,8 @@ Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **attiv
 ## Personalizzazione manuale rapida
 - **Dati, orari e categorie:** modifica [`dati.js`](dati.js)
 - **Nome e contatti (`compila.js`):** i valori in [`dati.js`](dati.js) — nome, indirizzo, telefono, email — vengono riportati in tutte le pagine da [`compila.js`](compila.js): non serve ricopiarli nell'HTML
+- **Palette scura, stampa e condivisione:** nel pannello *Tema demo* c'è anche una palette notte con contrasti verificati; `@media print` fa uscire la pagina in bianco e nero senza menu e pannelli; il pulsante *Condividi* usa la condivisione nativa del telefono.
+- **Intervista AI aggiornata:** [`PROMPT.md`](PROMPT.md), [`CLAUDE.md`](CLAUDE.md) e [`AGENTS.md`](AGENTS.md) guidano l'assistente sulle domande da fare (dati, orari, WhatsApp, dominio di pubblicazione, immagini) e su cosa aggiornare, dati strutturati e anteprima delle condivisioni compresi. Per le immagini ti indirizza alla pagina `strumenti/anteprima.html`, che le crea con un pulsante.
 - **Foto e chiusure:** modifica [`foto.js`](foto.js) (o usa `scripts/ottimizza_foto.py`)
 - **Colori e font:** scegli dal pannello *Tema demo*, clicca *"Copia CSS :root"*, incolla in [`stile.css`](stile.css) e imposta `demoTema: false` in [`dati.js`](dati.js)
 - **Testi principali e SEO:** modifica [`index.html`](index.html) e [`privacy.html`](privacy.html)
@@ -45,6 +47,7 @@ Poi apri `http://localhost:8000` nel browser.
 ## Cosa sostituire prima di pubblicare
 - [ ] **`dati.js`**: nome, indirizzo, telefono, email, PEC, P.IVA e link social. Compaiono in tutte le pagine da soli, grazie a [`compila.js`](compila.js).
 - [ ] **`foto/<categoria>/`**: sostituisci i segnaposto con le tue foto (max ~1600 px), aggiungi il nome del file in [`foto.js`](foto.js) e lancia `python3 scripts/ottimizza_foto.py`, che rigenera anche le miniature.
+- [ ] **Anteprima e icone:** apri [`strumenti/anteprima.html`](strumenti/anteprima.html) nel browser (doppio clic sul file), premi *Scarica* e metti i file che ottieni al posto di `og.png` e di `img/icon-*.png`: la pagina spiega ogni passaggio. Prima di pubblicare puoi anche cancellare la cartella `strumenti/`.
 - [ ] **Link social e CV**: in `dati.js`, campi `linkedinHref`, `githubHref`, `cvHref`, `instagramHref`, `facebookHref`, `reviewHref`.
 - [ ] **`<title>`, meta description, canonical e `og:url`**: in `index.html` e `privacy.html`, cerca `esempio` e `elioabbate1027.github.io`.
 - [ ] **`privacy.html`**: titolare del trattamento e riferimenti reali.
