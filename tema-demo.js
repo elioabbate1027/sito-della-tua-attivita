@@ -268,7 +268,7 @@
     syncSvgImages();
 
     const observer = new MutationObserver(() => syncSvgImages());
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
 
     function syncPressed() {
       panel.querySelectorAll("[data-pal]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.pal === state.palette)));

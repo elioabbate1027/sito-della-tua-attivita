@@ -45,10 +45,10 @@ python3 -m http.server 8000
 Poi apri `http://localhost:8000` nel browser.
 
 ## Cosa sostituire prima di pubblicare
-- [ ] **`dati.js`**: nome, indirizzo, telefono, email, PEC, P.IVA e link social. Compaiono in tutte le pagine da soli, grazie a [`compila.js`](compila.js).
+- [ ] **`dati.js`**: nome, sottotitolo, indirizzo, telefono, email, WhatsApp (`whatsappHref`), Maps (`mapsHref`, `wazeQuery`), link social (`instagramHref`, `facebookHref`) e recensione (`reviewHref`). Compaiono in tutte le pagine da soli, grazie a [`compila.js`](compila.js).
 - [ ] **`foto/<categoria>/`**: sostituisci i segnaposto con le tue foto (max ~1600 px), aggiungi il nome del file in [`foto.js`](foto.js) e lancia `python3 scripts/ottimizza_foto.py`, che rigenera anche le miniature.
 - [ ] **Anteprima e icone:** apri [`strumenti/anteprima.html`](strumenti/anteprima.html) nel browser (doppio clic sul file), premi *Scarica* e metti i file che ottieni al posto di `og.png` e di `img/icon-*.png`: la pagina spiega ogni passaggio. Prima di pubblicare puoi anche cancellare la cartella `strumenti/`.
-- [ ] **Link social e CV**: in `dati.js`, campi `linkedinHref`, `githubHref`, `cvHref`, `instagramHref`, `facebookHref`, `reviewHref`.
+- [ ] **P.IVA e orari**: la P.IVA sta nel footer di `index.html`, `privacy.html` e `404.html`; gli orari in `OPENING_HOURS` di `dati.js`.
 - [ ] **`<title>`, meta description, canonical e `og:url`**: in `index.html` e `privacy.html`, cerca `esempio` e `elioabbate1027.github.io`.
 - [ ] **`privacy.html`**: titolare del trattamento e riferimenti reali.
 - [ ] **Pannelli demo**: metti `demoTema: false` e `accessibilitaWidget: false` in `dati.js` se non li vuoi sul sito pubblicato.

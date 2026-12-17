@@ -31,8 +31,6 @@
     ["https://www.facebook.com/", ATTIVITA.facebookHref],
   ].filter(function (coppia) { return coppia[0] && coppia[1] && coppia[0] !== coppia[1]; });
 
-  if (!COPPIE.length) return;
-
   const ATTRIBUTI = ["href", "alt", "aria-label", "title", "content", "placeholder"];
 
   function cambia(testo) {
@@ -104,19 +102,28 @@
 
   /* ---- WhatsApp: il pulsante compare solo se in dati.js c'è un indirizzo wa.me ---- */
   function avviaWhatsapp() {
-    const link = document.querySelector("[data-whatsapp]");
-    if (!link) return;
-    if (ATTIVITA.whatsappHref) {
-      link.href = ATTIVITA.whatsappHref;
-      link.hidden = false;
-    } else {
-      link.remove();
-    }
+    document.querySelectorAll("[data-whatsapp]").forEach(function (link) {
+      if (ATTIVITA.whatsappHref) {
+        link.href = ATTIVITA.whatsappHref;
+        link.hidden = false;
+      } else {
+        link.remove();
+      }
+    });
+  }
+
+  /* ---- Recensione: il link usa ATTIVITA.reviewHref; se è vuoto, il pulsante sparisce ---- */
+  function avviaRecensione() {
+    document.querySelectorAll("[data-recensione]").forEach(function (link) {
+      if (ATTIVITA.reviewHref) link.href = ATTIVITA.reviewHref;
+      else link.remove();
+    });
   }
 
   function avviaExtra() {
     avviaCondividi();
     avviaWhatsapp();
+    avviaRecensione();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { avvia(); avviaExtra(); });

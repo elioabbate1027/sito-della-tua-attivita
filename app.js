@@ -1,15 +1,5 @@
 /* Interfaccia del sito (non serve modificare questo file: le foto si aggiungono solo in foto.js) */
 
-const Contact = Object.freeze({
-  PHONE_DISPLAY: ATTIVITA.telefonoDisplay,
-  PHONE_HREF: ATTIVITA.telefonoHref,
-  WHATSAPP_HREF: ATTIVITA.whatsappHref,
-  MAPS_HREF: ATTIVITA.mapsHref,
-  INSTAGRAM_HREF: ATTIVITA.instagramHref,
-  FACEBOOK_HREF: ATTIVITA.facebookHref,
-  REVIEW_HREF: ATTIVITA.reviewHref,
-});
-
 const TIME_ZONE = 'Europe/Rome';
 
 /* OPENING_HOURS è definito in dati.js */
@@ -18,9 +8,6 @@ const TIME_ZONE = 'Europe/Rome';
 const WEEK_ORDER = Object.freeze([1, 2, 3, 4, 5, 6, 0]);
 
 const HOURS_AXIS = Object.freeze({ START_MIN: 360, END_MIN: 1200, TICKS: [420, 600, 780, 960, 1140] });
-
-/** Proporzione di riserva per una foto assente dall'elenco generato in build. */
-const FALLBACK_SIZE = Object.freeze([4, 3]);
 
 
 /* Foto e categorie arrivano da foto.js e dati.js (CATEGORIE, FOTO, COPERTINE): per aggiungere foto basta modificare foto.js. */
@@ -62,19 +49,15 @@ const ORDINAL_DIGITS = 2;
 const formatOrdinal = (n) => String(n).padStart(ORDINAL_DIGITS, '0');
 
 const Motion = Object.freeze({
-  REDUCED: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  /* ricalcolato a ogni lettura: vale la preferenza di sistema e anche il pannello
+     Accessibilità ("Riduci animazioni"), che mette la classe a11y-no-motion. */
+  get REDUCED() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || document.documentElement.classList.contains('a11y-no-motion');
+  },
 });
 
 const PAGE_TITLE = ATTIVITA.titoloPagina;
-
-/** Glifo ufficiale WhatsApp (Brand Resource Center): bianco su fondi scuri, verde su fondi chiari. */
-const WhatsAppGlyph = Object.freeze({
-  ON_DARK: 'img/social/whatsapp-white.svg',
-  ON_LIGHT: 'img/social/whatsapp-green.svg',
-  SIZE: 30,
-});
-
-const whatsappGlyph = (src) => `<img class="wa-glyph" src="${src}" alt="" width="${WhatsAppGlyph.SIZE}" height="${WhatsAppGlyph.SIZE}">`;
 
 /* ------------------------------------------------------------------
  * BackgroundInert: quando si apre un livello sopra la pagina (menu,
@@ -1084,7 +1067,10 @@ class CategoryView {
     const link = document.querySelector('link[rel="canonical"]');
     if (!link || !location.protocol.startsWith('http')) return;
     /* Cartella del sito: regge anche in sottocartella (GitHub Pages) e se il repo viene rinominato. */
-    link.href = new URL('.', location.href).href + path;
+    const base = new URL('.', location.href).href;
+    /* con il routing a hash la categoria è nella stessa pagina: l'indirizzo canonico resta la pagina */
+    if (CategoryView.#useHashRouting()) { link.href = base; return; }
+    link.href = base + path;
   }
 
   requestClose() {
@@ -1329,7 +1315,9 @@ class SectionNav {
   new SectionNav(header).start();
   NavPill.start();
   new Showcase(document.querySelector('[data-showcase]'), CATEGORIES).start();
-  new EventDeck(document.querySelector('[data-event-deck]'), EVENT_SLIDES).start();
+  /* il carosello eventi è opzionale: se la sezione è stata rimossa, il resto parte lo stesso */
+  const deck = document.querySelector('[data-event-deck]');
+  if (deck) new EventDeck(deck, EVENT_SLIDES).start();
 
   const schedule = new OpeningSchedule(OPENING_HOURS, TIME_ZONE);
   renderHoursAxis(document.querySelector('[data-hours-axis]'));

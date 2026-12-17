@@ -56,6 +56,7 @@ Applica le modifiche in questo ordine:
 
 Prima di dichiarare il lavoro completato:
 - Controlla che ogni immagine referenziata in `index.html`, `foto.js` e `EVENT_SLIDES` esista davvero su disco.
+- **Non deve restare traccia del demo:** cerca in tutte le pagine (anche con `grep -ri`) la parola "Demo", i nomi fittizi del template, `000000`, `esempio-`, `elioabbate1027.github.io` e i link social generici `https://github.com/` e `https://www.linkedin.com/`. Finché ne trovi uno, il sito non è pronto.
 - `node --check` su tutti i file JS: `dati.js foto.js app.js accessibilita.js tema-demo.js compila.js`.
 - Verifica che il JSON-LD sia ancora JSON valido.
 - Se hai cambiato colori, ricalcola i contrasti (testo ≥ 4.5:1, outline ≥ 3:1).
