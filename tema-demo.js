@@ -133,12 +133,20 @@
     },
   ];
 
+  /* Forma degli angoli: come le palette, ma per i raggi. */
+  const FORME = [
+    { id: "morbida", nome: "Morbida", vars: { "--shape-k": "1", "--shape-pill": "999px" } },
+    { id: "netta", nome: "Netta", vars: { "--shape-k": "0.32", "--shape-pill": "10px" } },
+    { id: "squadrata", nome: "Squadrata", vars: { "--shape-k": "0", "--shape-pill": "3px" } },
+  ];
+
   const STORAGE_KEY = "sito-demo-tema";
-  let state = { palette: "salvia", font: "editoriale" };
+  let state = { palette: "salvia", font: "editoriale", forma: "morbida" };
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (saved && PALETTES.some((p) => p.id === saved.palette)) state.palette = saved.palette;
     if (saved && FONTS.some((f) => f.id === saved.font)) state.font = saved.font;
+    if (saved && FORME.some((f) => f.id === saved.forma)) state.forma = saved.forma;
   } catch (_) {}
 
   const svgCache = new Map();
@@ -201,6 +209,8 @@
     currentPalette = pal;
     const root = document.documentElement;
     Object.entries(pal.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+    const fr = FORME.find((f) => f.id === state.forma) || FORME[0];
+    Object.entries(fr.vars).forEach(([k, v]) => root.style.setProperty(k, v));
     /* fa combaciare scrollbar, campi e menu di sistema con la palette scelta */
     root.style.colorScheme = pal.scheme === "dark" ? "dark" : "light";
     root.style.setProperty("--f-display", fnt.display);
@@ -219,6 +229,8 @@
     lines.push(`  color-scheme: ${pal.scheme === "dark" ? "dark" : "light"};`);
     lines.push(`  --f-display: ${fnt.display};`);
     lines.push(`  --f-body: ${fnt.body};`);
+    const fr = FORME.find((f) => f.id === state.forma) || FORME[0];
+    Object.entries(fr.vars).forEach(([k, v]) => lines.push(`  ${k}: ${v};`));
     return `:root {\n${lines.join("\n")}\n}`;
   }
 
@@ -256,10 +268,15 @@
         `<button type="button" class="demo-tema__font" data-font="${f.id}" aria-pressed="${state.font === f.id}">${f.nome}</button>`
     ).join("");
 
+    const formaButtons = FORME.map(
+      (f) => `<button type="button" class="demo-tema__font" data-forma="${f.id}" aria-pressed="${state.forma === f.id}">${f.nome}</button>`
+    ).join("");
+
     panel.innerHTML =
       `<div class="demo-tema__head"><strong>Personalizza demo</strong><button type="button" class="demo-tema__close" aria-label="Chiudi pannello tema">&times;</button></div>` +
       `<p class="demo-tema__label">Palette colori (WCAG AA)</p><div class="demo-tema__grid">${palButtons}</div>` +
       `<p class="demo-tema__label">Stile tipografico</p><div class="demo-tema__fonts">${fontButtons}</div>` +
+      `<p class="demo-tema__label">Forma</p><div class="demo-tema__fonts">${formaButtons}</div>` +
       `<div class="demo-tema__foot"><button type="button" class="demo-tema__copy">Copia CSS :root</button><button type="button" class="demo-tema__reset">Ripristina</button></div>`;
 
     wrap.appendChild(panel);
@@ -273,6 +290,7 @@
     function syncPressed() {
       panel.querySelectorAll("[data-pal]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.pal === state.palette)));
       panel.querySelectorAll("[data-font]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.font === state.font)));
+      panel.querySelectorAll("[data-forma]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.forma === state.forma)));
     }
 
     function setOpen(open) {
@@ -288,11 +306,13 @@
       const pBtn = e.target.closest("[data-pal]");
       if (pBtn) { state.palette = pBtn.dataset.pal; applyTheme(); syncPressed(); return; }
       const fBtn = e.target.closest("[data-font]");
+      const sBtn = e.target.closest("[data-forma]");
       if (fBtn) { state.font = fBtn.dataset.font; applyTheme(); syncPressed(); }
+      if (sBtn) { state.forma = sBtn.dataset.forma; applyTheme(); syncPressed(); }
     });
 
     panel.querySelector(".demo-tema__reset").addEventListener("click", () => {
-      state = { palette: "salvia", font: "editoriale" };
+      state = { palette: "salvia", font: "editoriale", forma: "morbida" };
       applyTheme();
       syncPressed();
     });

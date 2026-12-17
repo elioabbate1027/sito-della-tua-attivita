@@ -23,6 +23,7 @@ Chiedi all'utente in modo ordinato e conciso:
 9. **Immagine di anteprima:** ha un'immagine 1200×630 per le condivisioni (WhatsApp, LinkedIn)? Se no, lascia quella del demo e sostituiscila dopo.
 10. **Widget Accessibilità:** mantenere `accessibilitaWidget: true` o disattivarlo?
 11. **Privacy:** nome del titolare del trattamento e riferimenti da mettere in `privacy.html`.
+12. **Forma degli angoli:** preferisce gli angoli **morbidi** (com'è ora, molto arrotondati), **netti** (appena smussati) o **squadrati** (spigoli vivi)?
 
 ### Fase 2 — File da aggiornare
 
@@ -40,6 +41,7 @@ Applica le modifiche in questo ordine:
 3. **`app.js`** — solo `EVENT_SLIDES`: usa immagini che esistono davvero nel repository.
 4. **`stile.css`** — palette e font:
    - Aggiorna le variabili in `:root`. Se cambi i colori mantieni coerenti anche `--on-dark` (testo sui pannelli scuri), `--surface-strong` (footer e avviso), `--chip-bg` (pillole chiare su fondo scuro), `--open`/`--open-light` (scritta "Aperto ora") e `--glass`.
+   - **Forma degli angoli:** i raggi sono `calc(<n>px * var(--shape-k))` e i pulsanti usano `--shape-pill`. Per la forma predefinita imposta in `:root` `--shape-k: 1` (morbida), `0.32` (netta) o `0` (squadrata), con `--shape-pill: 999px` / `10px` / `3px`.
    - Contrasti minimi: **4.5:1** per il testo, **3:1** per l'outline del focus.
    - In fondo c'è il blocco `@media print` che nasconde menu, pannelli e colori: se aggiungi sezioni nuove, valuta se aggiungerle lì.
 5. **`index.html`, `privacy.html`, `404.html`**:
